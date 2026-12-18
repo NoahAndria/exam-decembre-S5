@@ -38,7 +38,7 @@ final class Reservation
         return $minimum;
     }
     /** À appeler après validation des dates et du bungalow. */
-    public function calculerPrix(int $idBungalow, string $arrivee, string $depart): int
+    public function calculerPrix(int $idBungalow, string $arrivee, string $depart, string $email, string $jour): int
     {
         $bungalow = (new Bungalow($this->db))->trouver($idBungalow);
         if (!$bungalow) {
@@ -49,7 +49,7 @@ final class Reservation
             $total += $this->appliquerTarification($bungalow['prix_base'], $nuit);
         }
 
-        $total = $this->appliquerRemises($total, $arrivee, $depart);
+        $total = $this->appliquerRemises($total, $arrivee, $depart, $email, $jour);
         return $total;
     }
 
@@ -196,6 +196,74 @@ final class Reservation
         }
     }
 
+    public function getMeilleureRemise(
+        string $arrivee,
+        string $depart,
+        string $email,
+        string $jour
+    ): array
+    {
+        $duree = $this->getRemiseDuree($arrivee, $depart);
+        $fidelite = $this->getRemiseFidelite($arrivee, $depart, $email, $jour);
+
+        if ($duree === 0 && $fidelite === 0) {
+            return [
+                'type' => 'AUCUNE',
+                'taux' => 0
+            ];
+        }
+
+        if ($duree >= $fidelite) {
+            return [
+                'type' => 'LONGUE_DUREE',
+                'taux' => $duree
+            ];
+        }
+
+        return [
+            'type' => 'FIDELITE',
+            'taux' => $fidelite
+        ];
+    }
+    public function getRemiseFidelite(string $arrivee, string $depart, string $email, string $jour): int
+    {
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            if ($this->estHauteSaison($nuit)) {
+                return 0;
+            }
+        }
+
+        $termines = (int) $this->db->runQuery("
+            SELECT COUNT(*) FROM reservation
+            WHERE lower(trim(email)) = ?
+            AND statut = 'CONFIRMEE'
+            AND depart <= ?
+        ", [strtolower(trim($email)), $jour])->fetchColumn();
+
+        if ($termines >= 5) {
+            return 8;
+        }
+
+        if ($termines >= 2) {
+            return 5;
+        }
+
+        return 0;
+    }
+    public function getRemiseDuree(string $arrivee, string $depart): int
+    {
+        $duree = Dates::ecartJours($arrivee, $depart);
+
+        if ($duree > 14) {
+            return 15;
+        }
+
+        if ($duree >= 7) {
+            return 10;
+        }
+
+        return 0;
+    }
     public function appliquerRemiseDuree(int $prixBase, string $arrivee, string $depart): int
     {
         $duree = Dates::ecartJours($arrivee, $depart);
@@ -232,9 +300,14 @@ final class Reservation
         return $prixBase - $remise;
     }
 
-    public function appliquerRemises(int $prixBase, string $arrivee, string $depart): int
+    public function appliquerRemises(int $sousTotal, string $arrivee, string $depart, string $email, string $jour): int
     {
-        $prixApresRemiseDuree = $this->appliquerRemiseDuree($prixBase, $arrivee, $depart);
-        return $prixApresRemiseDuree;
+        $remise = $this->getMeilleureRemise(
+            $arrivee, $depart, $email, $jour
+        );
+
+        $montantRemise = intdiv($sousTotal * $remise['taux'] + 50, 100);
+
+        return $sousTotal - $montantRemise;
     }
 }
