@@ -11,8 +11,8 @@
 | 2 | 18/12 12h23 | 1 | Mise en place de la verification de date et chevauchement | `4d0489f` |  | |
 | 3 | 18/12 13h20 | 2 | Message de succes, calcul de prix | `ee488fc` | Test insertion et verification prix | |
 | 4 | 18/12 13h20 | 2 | tarification par nuit selon la saison | `23f6cca` | Test insertion et verification prix | |
-| 5 | 18/12 14h14 | 2 | tarification par nuit si week end | `712d368` | Test insertion et verification prix | |
-| 5 | 18/12 14h36 | 2 | remise si duree elevee | `746d99a` | Test insertion et verification prix | |
+| 5 | 18/12 14h14 | 2 | tarification par nuit si week end | `712d368` | Test insertion reservation avec week end inclus et verification prix | |
+| 5 | 18/12 14h36 | 2 | remise si duree elevee | `746d99a` | Test insertion de reservation duree + 7 jours et verification prix | |
 
 
 ## Relectures croisées

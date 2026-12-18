@@ -77,6 +77,12 @@ final class Reservation
         return intdiv($prixBase * $taux * $tauxWeekend + 5000, 10000);
     }
 
+    private function estHauteSaison(string $nuit): bool
+    {
+        $moisJour = substr($nuit, 5);
+        return ($moisJour >= '07-15' && $moisJour <= '09-15') || $moisJour >= '12-15' || $moisJour <= '01-05';
+    }
+
     // adultes + enfants / 2 <= capacite et nombre d'adulte >= 1
     public function validerPersonnes(int $idBungalow, int $nbAdultes, int $nbEnfants): bool
     {
@@ -199,6 +205,31 @@ final class Reservation
             return (int) round($prixBase * 0.85); 
         }
         return $prixBase; 
+    }
+
+    public function appliquerRemiseFidelite(int $prixBase, string $arrivee, string $depart, string $email, string $jour): int
+    {
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            if ($this->estHauteSaison($nuit)) {
+                return $prixBase;
+            }
+        }
+        // $jour est la date de l'insertion simulee uchi
+        $termines = (int) $this->db->runQuery("
+            SELECT COUNT(*) FROM reservation
+            WHERE lower(trim(email)) = ? AND statut = 'CONFIRMEE' AND depart <= ?
+        ", [strtolower(trim($email)), $jour])->fetchColumn();
+
+        if ($termines >= 5) {
+            $taux = 8;
+        } elseif ($termines >= 2) {
+            $taux = 5;
+        } else {
+            return $prixBase;
+        }
+
+        $remise = intdiv($prixBase * $taux + 50, 100);
+        return $prixBase - $remise;
     }
 
     public function appliquerRemises(int $prixBase, string $arrivee, string $depart): int
