@@ -9,6 +9,7 @@
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 1 | 18/12 12h00 | 1 | Fixe la structure du projet | `f5a36aa` |  | |
+| 1 | 18/12 12h23 | 1 | Mise en place de la verification de date | `4d0489f` |  | |
 
 
 ## Relectures croisées

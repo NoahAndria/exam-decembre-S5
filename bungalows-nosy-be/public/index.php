@@ -39,31 +39,28 @@ function jourDuFormulaire(): string
     $jour = Flight::request()->data->jour ?? Flight::request()->query->jour;
     return $jour === null ? date('Y-m-d') : (is_string($jour) ? $jour : '');
 }
-function validerEtCreer() {
-    $db = Base::ouvrir();
-    $reservation = new Reservation($db);
+function validerEtCreer(): void
+{
+    $reservation = new Reservation(Base::ouvrir());
     $donnees = Flight::request()->data->getData();
     $erreurs = $reservation->valider($donnees);
-    if(!$erreurs) {
-        unset($donnees['csrf']);
-        unset($donnees['jour']);
-        $donnees['net'] = 0;
+    $resultat = ['erreurs' => $erreurs, 'lignes' => []];
+    $message = null;
+
+    if (!$erreurs) {
+        $prix = $reservation->calculerPrix((int) $donnees['id_bungalow'], $donnees['arrivee'], $donnees['depart']);
+        $resultat['lignes'] = [['Prix à payer', $prix]];
+
+        unset($donnees['csrf'], $donnees['jour']);
+        $donnees['net'] = $prix;
         $donnees['verse'] = 0;
         $donnees['taxe'] = 0;
         $donnees['cree_le'] = date('Y-m-d H:i:s');
-
         $reservation->creer($donnees);
+        $message = ['type' => 'ok', 'texte' => 'Devis enregistré avec succès.'];
     }
-    Flight::render('accueil', [
-        'bungalows' => $db->runQuery('SELECT * FROM bungalow ORDER BY id')->fetchAll(),
-        'reservations' => $db->runQuery('SELECT r.*, b.nom AS bungalow FROM reservation r JOIN bungalow b ON b.id = r.id_bungalow ORDER BY r.arrivee, r.id')->fetchAll(),
-        'csrf' => $_SESSION['csrf'],
-        'jour' => jourDuFormulaire(),
-        'saisie' => [],
-        'resultat' => null,
-        'message' => null,
-        'erreurs' => $erreurs 
-    ]);
+
+    page(['saisie' => $donnees, 'resultat' => $resultat, 'message' => $message]);
 }
 Flight::route('GET /', fn () => page());
 Flight::route('POST /devis', fn () => validerEtCreer());

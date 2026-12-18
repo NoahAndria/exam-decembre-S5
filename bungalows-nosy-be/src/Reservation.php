@@ -15,6 +15,18 @@ final class Reservation
     public function __construct(private SimplePdo $db)
     {
     }
+
+    /** À appeler après validation des dates et du bungalow. */
+    public function calculerPrix(int $idBungalow, string $arrivee, string $depart): int
+    {
+        $bungalow = (new Bungalow($this->db))->trouver($idBungalow);
+        if (!$bungalow) {
+            throw new InvalidArgumentException('Bungalow inconnu.');
+        }
+        $duree = Dates::ecartJours($arrivee, $depart);
+        return $duree * $bungalow['prix_base'];
+    }
+
     // adultes + enfants / 2 <= capacite et nombre d'adulte >= 1
     public function validerPersonnes(int $idBungalow, int $nbAdultes, int $nbEnfants): bool
     {

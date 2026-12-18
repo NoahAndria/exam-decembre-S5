@@ -35,9 +35,7 @@ $s = $saisie;
   <section class="<?= $e($message['type']) ?>"><?= $e($message['texte']) ?></section>
 <?php endif; ?>
 <?php 
-if($erreurs) {
-  var_dump($erreurs);
-}
+
 ?>
 <section>
   <h2>Demande de séjour</h2>
