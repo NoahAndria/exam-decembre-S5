@@ -66,10 +66,37 @@ function validerEtCreer(): void
 
     page(['saisie' => $donnees, 'resultat' => $resultat, 'message' => $message]);
 }
+
+function annulerReservation(int $id): void
+{
+    $csrf = Flight::request()->data->csrf;
+    if (!is_string($csrf) || !hash_equals($_SESSION['csrf'], $csrf)) {
+        Flight::response()->status(403);
+        page(['message' => ['type' => 'erreur', 'texte' => 'Formulaire expiré. Rechargez la page et réessayez.']]);
+        return;
+    }
+
+    try {
+        $reservation = new Reservation(Base::ouvrir());
+        $penalite = $reservation->annuler($id, jourDuFormulaire());
+        page([
+            'message' => ['type' => 'ok', 'texte' => "Réservation n°$id annulée."],
+            'resultat' => ['lignes' => [["Pénalité d'annulation", $penalite]]],
+        ]);
+    } catch (InvalidArgumentException $erreur) {
+        page(['message' => ['type' => 'erreur', 'texte' => $erreur->getMessage()]]);
+    } catch (PDOException $erreur) {
+        error_log((string) $erreur);
+        Flight::response()->status(503);
+        page(['message' => ['type' => 'erreur', 'texte' => "L'annulation n'a pas pu être enregistrée. Veuillez réessayer."]]);
+    }
+}
+
 Flight::route('GET /', fn () => page());
 Flight::route('POST /devis', fn () => validerEtCreer());
+Flight::route('POST /annuler/@id:[1-9][0-9]*', fn (string $id) => annulerReservation((int) $id));
 
-// À ajouter : POST /devis, POST /reserver et POST /annuler/@id.
+// À ajouter : POST /reserver.
 // PHP debugging
 ini_set('display_errors', '1');
 ini_set('display_startup_errors', '1');

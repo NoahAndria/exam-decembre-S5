@@ -253,7 +253,39 @@ final class Reservation
         return $this->db->update('reservation', $donnees, 'id = ?', [$id]) > 0;
     }
 
-    // Une annulation modifie le statut et les montants ; la réservation reste dans l’historique.
+    public function calculerPenalite(int $net, string $arrivee, string $jour): int
+    {
+        $jours = Dates::ecartJours($jour, $arrivee);
+        if ($jours >= 14) {
+            return 0;
+        }
+        if ($jours >= 7) {
+            $taux = 30;
+        } elseif ($jours >= 2) {
+            $taux = 70;
+        } else {
+            $taux = 100;
+        }
+        return intdiv($net * $taux + 50, 100);
+    }
+
+    public function annuler(int $id, string $jour): int
+    {
+        if (!Dates::lire($jour)) {
+            throw new InvalidArgumentException("La date d'annulation est invalide.");
+        }
+        $reservation = $this->trouver($id);
+        if (!$reservation) {
+            throw new InvalidArgumentException('Réservation inconnue.');
+        }
+        if ($reservation['statut'] === 'ANNULEE') {
+            throw new InvalidArgumentException('Cette réservation est déjà annulée.');
+        }
+
+        $penalite = $this->calculerPenalite($reservation['net'], $reservation['arrivee'], $jour);
+        $this->modifier($id, ['statut' => 'ANNULEE', 'penalite' => $penalite, 'annulee_le' => $jour]);
+        return $penalite;
+    }
 
     private function validerChamps(array $donnees): void
     {

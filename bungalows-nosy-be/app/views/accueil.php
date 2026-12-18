@@ -107,14 +107,19 @@ $s = $saisie;
         <td><?= $e($r['id']) ?></td><td><?= $e($r['bungalow']) ?></td><td><?= $e($r['nom_client']) ?></td>
         <td><?= $e($r['arrivee']) ?> → <?= $e($r['depart']) ?></td>
         <td class="n"><?= $ar($r['net']) ?></td><td class="n"><?= $ar($r['verse']) ?></td>
-        <td><?= $e($r['statut']) ?><?= $r['statut'] === 'ANNULEE' ? ' (pénalité ' . $ar($r['penalite']) . ', remb. ' . $ar($r['remboursement']) . ')' : '' ?></td>
+        <td><?= $e($r['statut']) ?><?= $r['statut'] === 'ANNULEE' ? ' (pénalité ' . $ar($r['penalite']) . ')' : '' ?></td>
         <td><?php if ($r['statut'] === 'CONFIRMEE'): ?>
-          <form method="post" action="/annuler/<?= $e($r['id']) ?>"><input type="hidden" name="csrf" value="<?= $e($csrf) ?>"><input type="hidden" name="jour" value="<?= $e($jour) ?>"><button>Annuler</button></form>
+          <form method="post" action="/annuler/<?= $e($r['id']) ?>">
+            <input type="hidden" name="csrf" value="<?= $e($csrf) ?>">
+            <label>Date d'annulation
+              <input type="date" name="jour" value="<?= $e($jour) ?>" required>
+            </label>
+            <button>Annuler</button>
+          </form>
         <?php endif; ?></td>
       </tr>
     <?php endforeach; ?>
   </table>
-  <p><small>Date du jour utilisée pour l'annulation : <?= $e($jour) ?> (modifiable dans le formulaire).</small></p>
 </section>
 </main>
 </body>
