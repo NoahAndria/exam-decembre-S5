@@ -108,22 +108,19 @@ L'usage d'un assistant IA est **autorisé, à condition de le déclarer** dans v
 | R2  | Deux séjours **se chevauchent** s'ils ont **au moins une nuit en commun**. Un départ le jour J et une arrivée le jour J ne se chevauchent pas. Seules les réservations `CONFIRMEE` comptent. Les périodes de fermeture bloquent comme des réservations (mêmes bornes). |
 | R3  | **Capacité** : `adultes + enfants/2` (arrondi à l'entier supérieur) ne dépasse pas la capacité du bungalow. Deux enfants (moins de 12 ans) occupent une place.                                                                                                         |
 | R4  | Un séjour dure **30 nuits au plus**. Il faut **au moins un adulte**.                                                                                                                                                                                                   |
-- validerDate
-- validerChevauchement
-- validerPersonnes
-- validerDuree
+
 ## 2.2 Tarification (niveau 2)
 
-| N° | Exigence |
-|---|---|
-| R5 | **Saison**, selon la date de chaque nuit : <br>• **haute (150 %)** : du 15 juillet au 15 septembre, et du 15 décembre au 5 janvier ; <br>• **moyenne (120 %)** : du 1er mai au 14 juillet, et du 16 septembre au 30 novembre ; <br>• **basse (100 %)** : le reste (6 janvier au 30 avril, 1er au 14 décembre). Bornes incluses. |
-| R6 | **Week-end** : les nuits du **vendredi** et du **samedi** sont majorées de 20 %. La majoration se **multiplie** avec la saison. Prix d'une nuit = `base × saison% × week-end% / 10 000`, arrondi à l'ariary le plus proche (0,5 vers le haut). |
-| R7 | **Séjour minimal** : **5 nuits** si au moins une nuit tombe entre le 24 décembre et le 1er janvier (inclus). Sinon **3 nuits** si au moins une nuit est de haute saison. Sinon 1 nuit. L'exigence la plus forte s'applique. |
-| R8 | **Remise de longue durée** sur le total des nuits : 10 % à partir de 7 nuits, 15 % à partir de 14 nuits. |
-| R9 | **Remise de fidélité** : 5 % pour un client ayant au moins 2 séjours terminés, 8 % à partir de 5 séjours terminés. **Elle ne s'applique pas** si au moins une nuit du séjour est de haute saison. Un séjour terminé est une réservation `CONFIRMEE` dont le départ est à la date du jour ou avant. Le courriel identifie le client (majuscules et espaces autour ignorés). |
-| R10 | Les remises **ne se cumulent pas** : on applique la plus forte. En cas d'égalité de pourcentage, la remise de longue durée est retenue. Remise en ariary = `sous_total × pourcentage / 100`, arrondie à l'ariary le plus proche (0,5 vers le haut). |
-| R11 | **Taxe de séjour** : 2 000 Ar par **adulte** et par nuit, comptée sur les **7 premières nuits** seulement. Les enfants sont exonérés. La taxe n'est jamais remisée et se paie **sur place**. |
-| R12 | **Acompte** (payé en ligne) : 30 % du **net** (total des nuits après remise, hors taxe), **arrondi au millier d'ariary supérieur**, sans dépasser le net. Si l'arrivée est dans **moins de 7 jours** (à la date du jour), le **net entier** est exigé. |
+| N°  | Exigence                                                                                                                                                                                                                                                                                                                                                                   |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R5  | **Saison**, selon la date de chaque nuit : <br>• **haute (150 %)** : du 15 juillet au 15 septembre, et du 15 décembre au 5 janvier ; <br>• **moyenne (120 %)** : du 1er mai au 14 juillet, et du 16 septembre au 30 novembre ; <br>• **basse (100 %)** : le reste (6 janvier au 30 avril, 1er au 14 décembre). Bornes incluses.                                            |
+| R6  | **Week-end** : les nuits du **vendredi** et du **samedi** sont majorées de 20 %. La majoration se **multiplie** avec la saison. Prix d'une nuit = `base × saison% × week-end% / 10 000`, arrondi à l'ariary le plus proche (0,5 vers le haut).                                                                                                                             |
+| R7  | **Séjour minimal** : **5 nuits** si au moins une nuit tombe entre le 24 décembre et le 1er janvier (inclus). Sinon **3 nuits** si au moins une nuit est de haute saison. Sinon 1 nuit. L'exigence la plus forte s'applique.                                                                                                                                                |
+| R8  | **Remise de longue durée** sur le total des nuits : 10 % à partir de 7 nuits, 15 % à partir de 14 nuits.                                                                                                                                                                                                                                                                   |
+| R9  | **Remise de fidélité** : 5 % pour un client ayant au moins 2 séjours terminés, 8 % à partir de 5 séjours terminés. **Elle ne s'applique pas** si au moins une nuit du séjour est de haute saison. Un séjour terminé est une réservation `CONFIRMEE` dont le départ est à la date du jour ou avant. Le courriel identifie le client (majuscules et espaces autour ignorés). |
+| R10 | Les remises **ne se cumulent pas** : on applique la plus forte. En cas d'égalité de pourcentage, la remise de longue durée est retenue. Remise en ariary = `sous_total × pourcentage / 100`, arrondie à l'ariary le plus proche (0,5 vers le haut).                                                                                                                        |
+| R11 | **Taxe de séjour** : 2 000 Ar par **adulte** et par nuit, comptée sur les **7 premières nuits** seulement. Les enfants sont exonérés. La taxe n'est jamais remisée et se paie **sur place**.                                                                                                                                                                               |
+| R12 | **Acompte** (payé en ligne) : 30 % du **net** (total des nuits après remise, hors taxe), **arrondi au millier d'ariary supérieur**, sans dépasser le net. Si l'arrivée est dans **moins de 7 jours** (à la date du jour), le **net entier** est exigé.                                                                                                                     |
 
 Vocabulaire : **sous-total** = somme des prix des nuits ; **net** = sous-total − remise ; **total** = net + taxe.
 
@@ -181,23 +178,23 @@ Si p2.date_arrivee >= p1.date_depart
 
 Réglez la « date du jour (simulation) » sur **2026-12-18**.
 
-| Bungalow | Séjour | Adultes / enfants | Résultat attendu |
-|---|---|---|---|
-| Ylang | 10 → 13 février 2027 | 2 / 1 | Refus : capacité (2 + 1 = 3 places pour 2) |
-| Vanille | 10 → 13 février 2027 | 2 / 4 | Accepté (2 + 2 = 4 places) |
-| Vanille | 10 → 13 février 2027 | 2 / 5 | Refus : capacité (2 + 3 = 5 places pour 4) |
-| Vanille | 10 → 13 février 2027 | 0 / 1 | Refus : au moins un adulte |
-| Vanille | 30 février 2027 → 4 mars 2027 | 2 / 0 | Refus : date invalide (saisie impossible dans le champ date : testez avec une requête `curl`) |
-| Vanille | 10 → 10 février 2027 | 2 / 0 | Refus : départ pas après l'arrivée |
-| Vanille | 10 février → 13 mars 2027 | 2 / 0 | Refus : plus de 30 nuits |
-| Ylang | 10 → 12 décembre 2026 | 2 / 0 | Refus : arrivée dans le passé |
-| Ylang | 14 → 16 janvier 2027 | 2 / 0 | Refus : occupé (séjour de Rasoa Miora) |
-| Ylang | 13 → 15 janvier 2027 | 2 / 0 | Refus : occupé (une nuit en commun) |
-| Ylang | 12 → 16 janvier 2027 | 2 / 0 | Refus : occupé |
-| Ylang | 16 → 18 janvier 2027 | 2 / 0 | Accepté (arrivée le jour d'un départ) |
-| Vanille | 2 → 4 mars 2027 | 2 / 0 | Refus : occupé (fermeture) |
-| Vanille | 27 février → 1er mars 2027 | 2 / 0 | Accepté (départ le jour de la fermeture) |
-| Vanille | 8 → 10 mars 2027 | 2 / 0 | Accepté (arrivée le jour de la réouverture) |
+| Bungalow | Séjour                        | Adultes / enfants | Résultat attendu                                                                              |
+| -------- | ----------------------------- | ----------------- | --------------------------------------------------------------------------------------------- |
+| Ylang    | 10 → 13 février 2027          | 2 / 1             | Refus : capacité (2 + 1 = 3 places pour 2)                                                    |
+| Vanille  | 10 → 13 février 2027          | 2 / 4             | Accepté (2 + 2 = 4 places)                                                                    |
+| Vanille  | 10 → 13 février 2027          | 2 / 5             | Refus : capacité (2 + 3 = 5 places pour 4)                                                    |
+| Vanille  | 10 → 13 février 2027          | 0 / 1             | Refus : au moins un adulte                                                                    |
+| Vanille  | 30 février 2027 → 4 mars 2027 | 2 / 0             | Refus : date invalide (saisie impossible dans le champ date : testez avec une requête `curl`) |
+| Vanille  | 10 → 10 février 2027          | 2 / 0             | Refus : départ pas après l'arrivée                                                            |
+| Vanille  | 10 février → 13 mars 2027     | 2 / 0             | Refus : plus de 30 nuits                                                                      |
+| Ylang    | 10 → 12 décembre 2026         | 2 / 0             | Refus : arrivée dans le passé                                                                 |
+| Ylang    | 14 → 16 janvier 2027          | 2 / 0             | Refus : occupé (séjour de Rasoa Miora)                                                        |
+| Ylang    | 13 → 15 janvier 2027          | 2 / 0             | Refus : occupé (une nuit en commun)                                                           |
+| Ylang    | 12 → 16 janvier 2027          | 2 / 0             | Refus : occupé                                                                                |
+| Ylang    | 16 → 18 janvier 2027          | 2 / 0             | Accepté (arrivée le jour d'un départ)                                                         |
+| Vanille  | 2 → 4 mars 2027               | 2 / 0             | Refus : occupé (fermeture)                                                                    |
+| Vanille  | 27 février → 1er mars 2027    | 2 / 0             | Accepté (départ le jour de la fermeture)                                                      |
+| Vanille  | 8 → 10 mars 2027              | 2 / 0             | Accepté (arrivée le jour de la réouverture)                                                   |
 
 **Question 2 (à noter dans `NOTES.md`).** Pourquoi la disponibilité doit-elle accepter une arrivée le jour d'un départ ? Donnez un exemple de la vie réelle.
 

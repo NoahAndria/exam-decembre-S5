@@ -32,9 +32,23 @@ final class Reservation
 
     private function appliquerTarification(int $prixBase, string $nuit): int
     {
-        return $this->tarificationSaisonniere($prixBase, $nuit);
+        $prix = $this->tarificationSaisonniere($prixBase, $nuit);
+        $prix = $this->tarificationWeekend($prix, $nuit);
+
+        return $prix;
     }
 
+    private function tarificationWeekend(int $prix, string $nuit): int
+    {
+        $jour = (int) (new \DateTimeImmutable($nuit))->format('N');
+
+        if ($jour === 5 || $jour === 6) {
+            return intdiv($prix * 110 + 50, 100);
+        }
+
+        return $prix;
+    }
+    
     private function tarificationSaisonniere(int $prixBase, string $nuit): int
     {
         $moisJour = substr($nuit, 5);
