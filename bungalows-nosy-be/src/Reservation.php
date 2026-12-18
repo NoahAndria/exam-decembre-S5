@@ -45,7 +45,13 @@ final class Reservation
             $taux = 120;
         }
       
-        return intdiv($prixBase * $taux + 50, 100);
+        $tauxWeekend = 100;
+         $jour = (int) (new \DateTimeImmutable($nuit))->format('N');
+         if ($jour === 5 || $jour === 6) { 
+             $tauxWeekend = 120;
+         }
+         
+        return intdiv($prixBase * $taux * $tauxWeekend + 5000, 10000);
     }
 
     // adultes + enfants / 2 <= capacite et nombre d'adulte >= 1
