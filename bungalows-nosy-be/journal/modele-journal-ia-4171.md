@@ -21,7 +21,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 0   | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes            | Modifiée                              | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4           | `a1b2c3d`      |
 | 1   | 13h01             | ChatGPT Astra High    | Fonctions de validation de capacite et duree de sejour | Gardee                                |                                                  |                                             |                |
 | 2   | 14h30             | ChatGPT Astra High    | Ajout sejour minimal                                   | Gardee                                |                                                  |                                             | 318a9aa        |
-| 3   |                   |                       |                                                        |                                       |                                                  |                                             |                |
+| 3   | 14h00             | ChatGPT Astra High    | Remise plus importante                                 | Gardee                                |                                                  |                                             |                |
 
 ## Bilan personnel (trois à cinq lignes)
 

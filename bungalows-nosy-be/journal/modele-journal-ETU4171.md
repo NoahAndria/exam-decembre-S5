@@ -15,12 +15,13 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 ## Journal
 
-| N°  | Date et heure           | Niveau | Tâche réalisée            | Hash du commit | Jeu d'essai vérifié                      | Remarque                              |
-| --- | ----------------------- | ------ | ------------------------- | -------------- | ---------------------------------------- | ------------------------------------- |
-| 0   | *(exemple)* 18/12 10h50 | 1      | Contrôle de capacité (R3) | `a1b2c3d`      | Vanille 2/5 : refus                      | Oubli de l'arrondi supérieur, corrigé |
-| 1   | 13h12                   | 1      | R3 et R4                  | da452a5        | 0 adulte: refus, durée + 30 jours: refus |                                       |
-| 2   | 14h35                   | 2      | Sejour minimal (R7)       | 318a9aa        | 24 dec au 26 dec: refus                  |                                       |
-| 3   |                         |        |                           |                |                                          |                                       |
+| N°  | Date et heure           | Niveau | Tâche réalisée               | Hash du commit | Jeu d'essai vérifié                      | Remarque                              |
+| --- | ----------------------- | ------ | ---------------------------- | -------------- | ---------------------------------------- | ------------------------------------- |
+| 0   | *(exemple)* 18/12 10h50 | 1      | Contrôle de capacité (R3)    | `a1b2c3d`      | Vanille 2/5 : refus                      | Oubli de l'arrondi supérieur, corrigé |
+| 1   | 13h12                   | 1      | R3 et R4                     | da452a5        | 0 adulte: refus, durée + 30 jours: refus |                                       |
+| 2   | 14h35                   | 2      | Sejour minimal (R7)          | 318a9aa        | 24 dec au 26 dec: refus                  |                                       |
+| 3   | 15h21                   | 2      | Remise plus importante (R10) | bad0ac8        |                                          |                                       |
+| 4   |                         |        |                              |                |                                          |                                       |
 
 ## Relectures croisées
 
