@@ -1,3 +1,4 @@
 .obsidian/
 bungalows-nosy-be/vendor
 bungalows-nosy-be/data/*.sqlite
+bungalows-nosy-be/tests

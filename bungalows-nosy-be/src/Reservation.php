@@ -53,13 +53,19 @@ final class Reservation
     {
         $moisJour = substr($nuit, 5);
         $taux = 100;
-        if (($moisJour >= '07-15' && $moisJour <= '09-15') || $moisJour >= '12-15' || $moisJour <= '01-05') {
+        if (($moisJour >= '07-15' && $moisJour <= '09-15') || ($moisJour >= '12-15' && $moisJour <= '01-05')) {
             $taux = 150;
         } elseif (($moisJour >= '05-01' && $moisJour <= '07-14') || ($moisJour >= '09-16' && $moisJour <= '11-30')) {
             $taux = 120;
         }
-        // Les montants restent des ariary entiers, arrondis à l'entier le plus proche.
-        return intdiv($prixBase * $taux + 50, 100);
+      
+        $tauxWeekend = 100;
+         $jour = (int) (new \DateTimeImmutable($nuit))->format('N');
+         if ($jour === 5 || $jour === 6) { 
+             $tauxWeekend = 120;
+         }
+         
+        return intdiv($prixBase * $taux * $tauxWeekend + 5000, 10000);
     }
 
     // adultes + enfants / 2 <= capacite et nombre d'adulte >= 1

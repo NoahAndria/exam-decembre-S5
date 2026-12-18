@@ -20,7 +20,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 |---|---|---|---|---|---|---|---|
 | 0 | 12h10 | ChatGPT | Condition de chevauchement de deux périodes |  gardée |  | Tableau de l'énoncé : 4 cas sur 4 | 4d0489f |
 | 1 | 12h21 | ChatGPT | Implementation de R1 et R2 | gardée | | | 4d0489f |
-| 2 | | | | | | | |
+| 2 | 13h25| ChatGPT| Comment faire la fonction dans laquelle on itere chaque jours | |23f6cca | | |
 | 3 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
