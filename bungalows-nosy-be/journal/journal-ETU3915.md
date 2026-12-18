@@ -15,6 +15,7 @@
 | 6 | 18/12 14h36 | 2 | remise si duree elevee | `746d99a` | Test insertion de reservation duree + 7 jours et verification prix | |
 | 7 | 18/12 14h50 | 2 | remise selon le nombre de reservations faites | `4a66dc0` | Test insertion de reservation  | |
 | 8 | 18/12 15h32 | 2 | taxe selon le nombre d'adulte | `7a3ec23` | Test insertion de reservation  | |
+| 8 | 18/12 16h48 | 2 | annulation et penalite | `b9afa44` | Test d'anulation de reservation reservation  | |
 
 
 ## Relectures croisées

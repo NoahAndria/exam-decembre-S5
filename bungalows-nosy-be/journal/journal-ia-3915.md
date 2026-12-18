@@ -22,6 +22,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 1 | 12h21 | ChatGPT | Implementation de R1 et R2 | gardée | | | 4d0489f |
 | 2 | 13h25| ChatGPT| Comment faire la fonction dans laquelle on itere chaque jours | | | | 23f6cca|
 | 3 | 14h50 | Codex GPT6.1 | implementation de la fonction pour verifier la fidelite | | | | 4a66dc0|
+| 3 | 16h48 | Chat GPT6.1 | implementation de la fonction pour annuler | | | | b9afa44|
 
 ## Bilan personnel (trois à cinq lignes)
 
