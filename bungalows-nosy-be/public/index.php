@@ -58,7 +58,7 @@ function validerEtCreer(): void
         unset($donnees['csrf'], $donnees['jour']);
         $donnees['net'] = $prix;
         $donnees['verse'] = 0;
-        $donnees['taxe'] = 0;
+        $donnees['taxe'] = $taxe;
         $donnees['cree_le'] = date('Y-m-d H:i:s');
         $reservation->creer($donnees);
         $message = ['type' => 'ok', 'texte' => 'Devis enregistré avec succès.'];
