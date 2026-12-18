@@ -48,7 +48,7 @@ function validerEtCreer(): void
     $message = null;
 
     if (!$erreurs) {
-        $prix = $reservation->calculerPrix((int) $donnees['id_bungalow'], $donnees['arrivee'], $donnees['depart']);
+        $prix = $reservation->calculerPrix((int) $donnees['id_bungalow'], $donnees['arrivee'], $donnees['depart'], $donnees['email'], $donnees['jour'], (int) $donnees['adultes'], (int) $donnees['enfants']);
         $resultat['lignes'] = [['Prix à payer', $prix]];
 
         unset($donnees['csrf'], $donnees['jour']);

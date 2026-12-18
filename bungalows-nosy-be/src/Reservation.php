@@ -38,7 +38,7 @@ final class Reservation
         return $minimum;
     }
     /** À appeler après validation des dates et du bungalow. */
-    public function calculerPrix(int $idBungalow, string $arrivee, string $depart, string $email, string $jour): int
+    public function calculerPrix(int $idBungalow, string $arrivee, string $depart, string $email, string $jour, int $nbAdulte, int $nbEnfants): int
     {
         $bungalow = (new Bungalow($this->db))->trouver($idBungalow);
         if (!$bungalow) {
@@ -50,6 +50,11 @@ final class Reservation
         }
 
         $total = $this->appliquerRemises($total, $arrivee, $depart, $email, $jour);
+
+        $nbJours = Dates::ecartJours($arrivee, $depart);
+        $taxeAdulte = $this->calculerTaxeParAdulte($nbAdulte, $nbJours);
+
+        $total += $taxeAdulte;
         return $total;
     }
 
@@ -309,5 +314,13 @@ final class Reservation
         $montantRemise = intdiv($sousTotal * $remise['taux'] + 50, 100);
 
         return $sousTotal - $montantRemise;
+    }
+
+        public function calculerTaxeParAdulte(int $nombreAdulte, int $nombreJours){
+        
+        $taxeParAdulte = 2000 ;
+        $taxeAdulteParJour = $nombreAdulte * $taxeParAdulte;
+        $taxeApplique = min($taxeAdulteParJour * $nombreJours, $taxeAdulteParJour * 7);
+        return $taxeApplique;
     }
 }

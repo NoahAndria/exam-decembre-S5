@@ -1,14 +1,14 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
+**Binôme :** ANDRIAMANANA Mirado Evann Noah (A) et ANDRIANJANAKOLONA Fitiavana Ny Avo Angelin (B)
+**Groupe / classe :** P18B
 
 ## Répartition du travail
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
-| 1 | | |
-| 2 | | |
+| 1 | R1, R2 | R3,R4 |
+| 2 |R5, R6,R8,R9 |R6,R7,R10 |
 | 3 | | |
 
 ## Architecture choisie
