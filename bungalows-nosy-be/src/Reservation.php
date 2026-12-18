@@ -27,6 +27,8 @@ final class Reservation
         foreach (Dates::nuits($arrivee, $depart) as $nuit) {
             $total += $this->appliquerTarification($bungalow['prix_base'], $nuit);
         }
+
+        $total = $this->appliquerRemises($total, $arrivee, $depart);
         return $total;
     }
 
@@ -50,7 +52,7 @@ final class Reservation
          if ($jour === 5 || $jour === 6) { 
              $tauxWeekend = 120;
          }
-         
+
         return intdiv($prixBase * $taux * $tauxWeekend + 5000, 10000);
     }
 
@@ -161,5 +163,22 @@ final class Reservation
                 throw new InvalidArgumentException('Chaque valeur doit être scalaire ou null.');
             }
         }
+    }
+
+    public function appliquerRemiseDuree(int $prixBase, string $arrivee, string $depart): int
+    {
+        $duree = Dates::ecartJours($arrivee, $depart);
+        if ($duree >= 7 && $duree <= 14) {
+            return (int) round($prixBase * 0.9); 
+        } elseif ($duree > 14) {
+            return (int) round($prixBase * 0.85); 
+        }
+        return $prixBase; 
+    }
+
+    public function appliquerRemises(int $prixBase, string $arrivee, string $depart): int
+    {
+        $prixApresRemiseDuree = $this->appliquerRemiseDuree($prixBase, $arrivee, $depart);
+        return $prixApresRemiseDuree;
     }
 }
