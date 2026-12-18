@@ -1,8 +1,8 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** ANDRIANJANAKOLONA Fitiavana Ny Avo Angelin
+**Numéro étudiant :** ETU4171
+**Binôme avec :** ANDRIAMANANA Mirado Evann Noah (ETU3915)
 
 ## Règle
 

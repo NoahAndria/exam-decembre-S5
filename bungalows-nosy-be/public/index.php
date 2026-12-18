@@ -39,7 +39,11 @@ function jourDuFormulaire(): string
     return $jour === null ? date('Y-m-d') : (is_string($jour) ? $jour : '');
 }
 
+function validerDevis() {
+    echo "devis";
+}
 Flight::route('GET /', fn () => page());
+Flight::route('POST /devis', fn () => validerDevis());
 
 // À ajouter : POST /devis, POST /reserver et POST /annuler/@id.
 
