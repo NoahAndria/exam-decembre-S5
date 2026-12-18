@@ -15,10 +15,43 @@ final class Reservation
     {
     }
 
-    /** Compare deux séjours valides au format AAAA-MM-JJ ; le jour du départ est exclu. */
-    public static function chevauchent(string $arriveeA, string $departA, string $arriveeB, string $departB): bool
+    /** Compare un séjour aux réservations du même bungalow ; le jour du départ est exclu. */
+    public function chevauchent(int $idBungalow, string $arrivee, string $depart): bool
     {
-        return $arriveeA < $departB && $arriveeB < $departA;
+        $requete = $this->db->runQuery('
+            SELECT COUNT(*) FROM reservation
+            WHERE id_bungalow = ? AND arrivee < ? AND depart > ?
+        ', [$idBungalow, $depart, $arrivee]);
+        return (int) $requete->fetchColumn() > 0;
+    }
+
+    /** Retourne les erreurs de validation, sans enregistrer la réservation. */
+    public function valider(array $donnees): array
+    {
+        $erreurs = $this->validerDates($donnees['arrivee'] ?? '', $donnees['depart'] ?? '', $donnees['jour'] ?? '');
+        if ($erreurs) {
+            return $erreurs;
+        }
+        if ($this->chevauchent((int) $donnees['id_bungalow'], $donnees['arrivee'], $donnees['depart'])) {
+            $erreurs[] = 'Le bungalow a déjà une réservation sur cette période.';
+        }
+        return $erreurs;
+    }
+
+    private function validerDates(string $arrivee, string $depart, string $jour): array
+    {
+        if (!Dates::lire($arrivee) || !Dates::lire($depart) || !Dates::lire($jour)) {
+            return ['Les dates doivent être valides et au format AAAA-MM-JJ.'];
+        }
+
+        $erreurs = [];
+        if ($arrivee < $jour) {
+            $erreurs[] = "L'arrivée ne peut pas être avant le jour de réservation.";
+        }
+        if ($depart <= $arrivee) {
+            $erreurs[] = "Le départ doit être après l'arrivée.";
+        }
+        return $erreurs;
     }
 
     public function lister(): array

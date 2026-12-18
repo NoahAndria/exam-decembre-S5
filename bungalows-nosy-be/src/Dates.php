@@ -13,6 +13,9 @@ final class Dates
     /** Retourne la date, ou null si le texte n'est pas une vraie date (ex. 2027-02-30). */
     public static function lire(string $texte): ?DateTimeImmutable
     {
+        if (!preg_match('/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/D', $texte)) {
+            return null;
+        }
         $d = DateTimeImmutable::createFromFormat('!Y-m-d', $texte);
         if ($d === false || $d->format('Y-m-d') !== $texte) {
             return null;
