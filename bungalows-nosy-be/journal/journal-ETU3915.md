@@ -13,6 +13,7 @@
 | 4 | 18/12 13h20 | 2 | tarification par nuit selon la saison | `23f6cca` | Test insertion et verification prix | |
 | 5 | 18/12 14h14 | 2 | tarification par nuit si week end | `712d368` | Test insertion reservation avec week end inclus et verification prix | |
 | 5 | 18/12 14h36 | 2 | remise si duree elevee | `746d99a` | Test insertion de reservation duree + 7 jours et verification prix | |
+| 6 | 18/12 14h50 | 2 | remise selon le nombre de reservations faites | `4a66dc0` | Test insertion de reservation  | |
 
 
 ## Relectures croisées
