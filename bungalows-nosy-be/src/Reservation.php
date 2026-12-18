@@ -37,26 +37,92 @@ final class Reservation
 
         return $minimum;
     }
-    /** À appeler après validation des dates et du bungalow. */
-    public function calculerPrix(int $idBungalow, string $arrivee, string $depart, string $email, string $jour, int $nbAdulte, int $nbEnfants): int
+    private function calculerAcompte(int $net, string $arrivee, string $jour): int
+    {
+        $delai = Dates::ecartJours($jour, $arrivee);
+
+        // Moins de 7 jours avant l'arrivée
+        if ($delai < 7) {
+            return $net;
+        }
+
+        // 30 % du net, arrondi au millier supérieur
+        $acompte = (int) ceil(($net * 30 / 100) / 1000) * 1000;
+
+        // L'acompte ne doit pas dépasser le net
+        return min($acompte, $net);
+    }
+    public function calculerPrix(
+        int $idBungalow,
+        string $arrivee,
+        string $depart,
+        string $email,
+        string $jour,
+        int $nbAdulte,
+        int $nbEnfants
+    ): array
     {
         $bungalow = (new Bungalow($this->db))->trouver($idBungalow);
+
         if (!$bungalow) {
             throw new InvalidArgumentException('Bungalow inconnu.');
         }
-        $total = 0;
+
+        // Sous-total
+        $sousTotal = 0;
         foreach (Dates::nuits($arrivee, $depart) as $nuit) {
-            $total += $this->appliquerTarification($bungalow['prix_base'], $nuit);
+            $sousTotal += $this->appliquerTarification(
+                $bungalow['prix_base'], $nuit
+            );
         }
 
-        $total = $this->appliquerRemises($total, $arrivee, $depart, $email, $jour);
+        // Net après remise
+        $net = $this->appliquerRemises(
+            $sousTotal, $arrivee, $depart, $email, $jour
+        );
 
+        // Taxe
         $nbJours = Dates::ecartJours($arrivee, $depart);
-        $taxeAdulte = $this->calculerTaxeParAdulte($nbAdulte, $nbJours);
+        $taxe = $this->calculerTaxeParAdulte($nbAdulte, $nbJours);
 
-        $total += $taxeAdulte;
-        return $total;
+        // Acompte
+        $acompte = $this->calculerAcompte($net, $arrivee, $jour);
+
+        // Total TTC
+        $total = $net + $taxe;
+
+        return [
+            'sous_total' => $sousTotal,
+            'remise' => $sousTotal - $net,
+            'net' => $net,
+            'taxe' => $taxe,
+            'total' => $total,
+            'acompte' => $acompte,
+            'reste_a_payer' => $total - $acompte
+        ];
     }
+    /** À appeler après validation des dates et du bungalow. */
+    // public function calculerPrix(int $idBungalow, string $arrivee, string $depart, string $email, string $jour, int $nbAdulte, int $nbEnfants): int
+    // {
+    //     $bungalow = (new Bungalow($this->db))->trouver($idBungalow);
+    //     if (!$bungalow) {
+    //         throw new InvalidArgumentException('Bungalow inconnu.');
+    //     }
+    //     $total = 0;
+    //     foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+    //         $total += $this->appliquerTarification($bungalow['prix_base'], $nuit);
+    //     }
+    //     // vita le boucle de mahazo sous-total
+    //     // eto ny net
+    //     $total = $this->appliquerRemises($total, $arrivee, $depart, $email, $jour);
+
+    //     $nbJours = Dates::ecartJours($arrivee, $depart);
+    //     // taxe
+    //     $taxeAdulte = $this->calculerTaxeParAdulte($nbAdulte, $nbJours);
+
+    //     $total += $taxeAdulte;
+    //     return $total;
+    // }
 
     private function appliquerTarification(int $prixBase, string $nuit): int
     {

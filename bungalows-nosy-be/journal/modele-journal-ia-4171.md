@@ -22,6 +22,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 1   | 13h01             | ChatGPT Astra High    | Fonctions de validation de capacite et duree de sejour | Gardee                                |                                                  |                                             |                |
 | 2   | 14h30             | ChatGPT Astra High    | Ajout sejour minimal                                   | Gardee                                |                                                  |                                             | 318a9aa        |
 | 3   | 14h00             | ChatGPT Astra High    | Remise plus importante                                 | Gardee                                |                                                  |                                             |                |
+| 4   | 16h12             | ChatGPT Astra High    | Acompte                                                | Gardee                                |                                                  |                                             |                |
 
 ## Bilan personnel (trois à cinq lignes)
 
