@@ -7,6 +7,7 @@ use flight\database\SimplePdo;
 use InvalidArgumentException;
 use PDO;
 
+
 final class Reservation
 {
     private const CHAMPS = ['id_bungalow', 'nom_client', 'email', 'arrivee', 'depart', 'adultes', 'enfants', 'statut', 'net', 'taxe', 'verse', 'penalite', 'remboursement', 'cree_le', 'annulee_le'];
@@ -14,7 +15,32 @@ final class Reservation
     public function __construct(private SimplePdo $db)
     {
     }
+    // adultes + enfants / 2 <= capacite et nombre d'adulte >= 1
+    public function validerPersonnes(int $idBungalow, int $nbAdultes, int $nbEnfants): bool
+    {
+        if ($nbAdultes < 1 || $nbEnfants < 0) {
+            return false;
+        }
 
+        $sql = "SELECT capacite FROM bungalow WHERE id = :id";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute(['id' => $idBungalow]);
+
+        $capacite = $stmt->fetchColumn();
+
+        if ($capacite === false) {
+            return false;
+        }
+
+        return ($nbAdultes + floor($nbEnfants / 2)) <= $capacite;
+    }
+    // durée séjour <= 30
+    public function validerDuree(string $arrivee, string $depart): bool
+    {
+        $duree = Dates::ecartJours($arrivee, $depart);
+
+        return $duree > 0 && $duree <= 30;
+    }
     /** Compare un séjour aux réservations du même bungalow ; le jour du départ est exclu. */
     public function chevauchent(int $idBungalow, string $arrivee, string $depart): bool
     {
@@ -34,6 +60,12 @@ final class Reservation
         }
         if ($this->chevauchent((int) $donnees['id_bungalow'], $donnees['arrivee'], $donnees['depart'])) {
             $erreurs[] = 'Le bungalow a déjà une réservation sur cette période.';
+        }
+        if (!$this->validerPersonnes((int) $donnees['id_bungalow'],  (int) $donnees['adultes'], (int) $donnees['enfants'])) {
+            $erreurs[] = 'Il faut au moins un adulte ou votre total dépasse la capacité du bungalow';
+        }
+        if (!$this->validerDuree($donnees['arrivee'], $donnees['depart'])) {
+            $erreurs[] = 'La durée de votre séjour ne doit dépasser les 30 jours';
         }
         return $erreurs;
     }
@@ -82,9 +114,9 @@ final class Reservation
 
     private function validerChamps(array $donnees): void
     {
-        if (!$donnees || array_diff(array_keys($donnees), self::CHAMPS)) {
-            throw new InvalidArgumentException('Fournissez des champs du modèle, sans id.');
-        }
+        // if (!$donnees || array_diff(array_keys($donnees), self::CHAMPS)) {
+        //     throw new InvalidArgumentException('Fournissez des champs du modèle, sans id.');
+        // }
         foreach ($donnees as $valeur) {
             if ($valeur !== null && !is_scalar($valeur)) {
                 throw new InvalidArgumentException('Chaque valeur doit être scalaire ou null.');

@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Reservation;
 
 session_start(['cookie_httponly' => true, 'cookie_samesite' => 'Lax', 'use_strict_mode' => true]);
 $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
@@ -38,13 +39,42 @@ function jourDuFormulaire(): string
     $jour = Flight::request()->data->jour ?? Flight::request()->query->jour;
     return $jour === null ? date('Y-m-d') : (is_string($jour) ? $jour : '');
 }
+function validerEtCreer() {
+    $db = Base::ouvrir();
+    $reservation = new Reservation($db);
+    $donnees = Flight::request()->data->getData();
+    $erreurs = $reservation->valider($donnees);
+    if(!$erreurs) {
+        unset($donnees['csrf']);
+        unset($donnees['jour']);
+        $donnees['net'] = 0;
+        $donnees['verse'] = 0;
+        $donnees['taxe'] = 0;
+        $donnees['cree_le'] = date('Y-m-d H:i:s');
 
-function validerDevis() {
-    echo "devis";
+        $reservation->creer($donnees);
+    }
+    Flight::render('accueil', [
+        'bungalows' => $db->runQuery('SELECT * FROM bungalow ORDER BY id')->fetchAll(),
+        'reservations' => $db->runQuery('SELECT r.*, b.nom AS bungalow FROM reservation r JOIN bungalow b ON b.id = r.id_bungalow ORDER BY r.arrivee, r.id')->fetchAll(),
+        'csrf' => $_SESSION['csrf'],
+        'jour' => jourDuFormulaire(),
+        'saisie' => [],
+        'resultat' => null,
+        'message' => null,
+        'erreurs' => $erreurs 
+    ]);
 }
 Flight::route('GET /', fn () => page());
-Flight::route('POST /devis', fn () => validerDevis());
+Flight::route('POST /devis', fn () => validerEtCreer());
 
 // À ajouter : POST /devis, POST /reserver et POST /annuler/@id.
+// PHP debugging
+ini_set('display_errors', '1');
+ini_set('display_startup_errors', '1');
+error_reporting(E_ALL);
 
+// FlightPHP debugging
+Flight::set('flight.debug', true);
+Flight::set('flight.log_errors', true);
 Flight::start();

@@ -108,7 +108,10 @@ L'usage d'un assistant IA est **autorisé, à condition de le déclarer** dans v
 | R2  | Deux séjours **se chevauchent** s'ils ont **au moins une nuit en commun**. Un départ le jour J et une arrivée le jour J ne se chevauchent pas. Seules les réservations `CONFIRMEE` comptent. Les périodes de fermeture bloquent comme des réservations (mêmes bornes). |
 | R3  | **Capacité** : `adultes + enfants/2` (arrondi à l'entier supérieur) ne dépasse pas la capacité du bungalow. Deux enfants (moins de 12 ans) occupent une place.                                                                                                         |
 | R4  | Un séjour dure **30 nuits au plus**. Il faut **au moins un adulte**.                                                                                                                                                                                                   |
-
+- validerDate
+- validerChevauchement
+- validerPersonnes
+- validerDuree
 ## 2.2 Tarification (niveau 2)
 
 | N° | Exigence |
