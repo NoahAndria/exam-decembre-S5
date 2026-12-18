@@ -6,6 +6,9 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 
+session_start(['cookie_httponly' => true, 'cookie_samesite' => 'Lax', 'use_strict_mode' => true]);
+$_SESSION['csrf'] ??= bin2hex(random_bytes(32));
+
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
 /**
@@ -19,8 +22,9 @@ function page(array $extra = []): void
 {
     $db = Base::ouvrir();
     Flight::render('accueil', $extra + [
-        'bungalows' => $db->query('SELECT * FROM bungalow ORDER BY id')->fetchAll(),
-        'reservations' => $db->query('SELECT r.*, b.nom AS bungalow FROM reservation r JOIN bungalow b ON b.id = r.id_bungalow ORDER BY r.arrivee, r.id')->fetchAll(),
+        'bungalows' => $db->runQuery('SELECT * FROM bungalow ORDER BY id')->fetchAll(),
+        'reservations' => $db->runQuery('SELECT r.*, b.nom AS bungalow FROM reservation r JOIN bungalow b ON b.id = r.id_bungalow ORDER BY r.arrivee, r.id')->fetchAll(),
+        'csrf' => $_SESSION['csrf'],
         'jour' => jourDuFormulaire(),
         'saisie' => [],
         'resultat' => null,
@@ -28,33 +32,15 @@ function page(array $extra = []): void
     ]);
 }
 
-/** Lit les champs du formulaire de demande de séjour. */
-function demande(): array
-{
-    $d = Flight::request()->data;
-    return [
-        'id_bungalow' => (int) $d->id_bungalow,
-        'nom_client' => trim((string) $d->nom_client),
-        'email' => trim((string) $d->email),
-        'arrivee' => (string) $d->arrivee,
-        'depart' => (string) $d->depart,
-        'adultes' => (int) $d->adultes,
-        'enfants' => (int) $d->enfants,
-    ];
-}
-
 /** Date du jour du formulaire (simulation). Par défaut : la vraie date du jour. */
 function jourDuFormulaire(): string
 {
-    $jour = (string) (Flight::request()->data->jour ?: Flight::request()->query->jour);
-    return $jour !== '' ? $jour : date('Y-m-d');
+    $jour = Flight::request()->data->jour ?? Flight::request()->query->jour;
+    return $jour === null ? date('Y-m-d') : (is_string($jour) ? $jour : '');
 }
 
 Flight::route('GET /', fn () => page());
 
-// À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /devis          calcule et affiche le devis, ou les refus
-//   POST /reserver       enregistre la réservation
-//   POST /annuler/@id    annule une réservation
+// À ajouter : POST /devis, POST /reserver et POST /annuler/@id.
 
 Flight::start();

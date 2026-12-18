@@ -38,6 +38,7 @@ $s = $saisie;
 <section>
   <h2>Demande de séjour</h2>
   <form method="post" action="/devis" class="grille">
+    <input type="hidden" name="csrf" value="<?= $e($csrf) ?>">
     <label>Bungalow
       <select name="id_bungalow">
         <?php foreach ($bungalows as $b): ?>
@@ -84,11 +85,12 @@ $s = $saisie;
   <?php endif; ?>
   <?php if (!empty($resultat['reservable'])): ?>
     <form method="post" action="/reserver" style="margin-top:12px">
+      <input type="hidden" name="csrf" value="<?= $e($csrf) ?>">
       <?php foreach (['id_bungalow', 'nom_client', 'email', 'arrivee', 'depart', 'adultes', 'enfants'] as $c): ?>
         <input type="hidden" name="<?= $c ?>" value="<?= $e($s[$c] ?? '') ?>">
       <?php endforeach; ?>
       <input type="hidden" name="jour" value="<?= $e($jour) ?>">
-      <button class="vert" type="submit">Réserver et verser l'acompte</button>
+      <button class="vert" type="submit">Confirmer la réservation (versement simulé)</button>
     </form>
   <?php endif; ?>
 </section>
@@ -105,7 +107,7 @@ $s = $saisie;
         <td class="n"><?= $ar($r['net']) ?></td><td class="n"><?= $ar($r['verse']) ?></td>
         <td><?= $e($r['statut']) ?><?= $r['statut'] === 'ANNULEE' ? ' (pénalité ' . $ar($r['penalite']) . ', remb. ' . $ar($r['remboursement']) . ')' : '' ?></td>
         <td><?php if ($r['statut'] === 'CONFIRMEE'): ?>
-          <form method="post" action="/annuler/<?= $e($r['id']) ?>"><input type="hidden" name="jour" value="<?= $e($jour) ?>"><button>Annuler</button></form>
+          <form method="post" action="/annuler/<?= $e($r['id']) ?>"><input type="hidden" name="csrf" value="<?= $e($csrf) ?>"><input type="hidden" name="jour" value="<?= $e($jour) ?>"><button>Annuler</button></form>
         <?php endif; ?></td>
       </tr>
     <?php endforeach; ?>
