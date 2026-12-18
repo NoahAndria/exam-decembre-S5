@@ -129,7 +129,7 @@ final class Reservation
             $erreurs[] = 'Il faut au moins un adulte ou votre total dépasse la capacité du bungalow';
         }
         if (!$this->validerDuree($donnees['arrivee'], $donnees['depart'])) {
-            $erreurs[] = 'La durée de votre séjour ne doit dépasser les 30 jours';
+            $erreurs[] = 'La durée de votre séjour ne doit dépasser les 30 jours, ou la durée de votre séjour est trop basse pour la saison.';
         }
         return $erreurs;
     }
