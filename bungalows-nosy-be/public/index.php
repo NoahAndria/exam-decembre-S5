@@ -50,7 +50,11 @@ function jourDuFormulaire(): string
     return $jour !== '' ? $jour : date('Y-m-d');
 }
 
+function validerDevis() {
+    echo "devis";
+}
 Flight::route('GET /', fn () => page());
+Flight::route('POST /devis', fn () => validerDevis());
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus

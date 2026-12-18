@@ -9,12 +9,12 @@ Vous recevez un **projet de départ** : le simulateur de réservation d'un petit
 
 Mme Voahangy, la gérante, vous demande des **modifications**, réparties en trois niveaux. Vous travaillez en **binôme** et vous **livrez le projet modifié**.
 
-| Niveau | Thème | Travail demandé |
-|---|---|---|
-| 1 | Disponibilité et validation | Refuser les demandes impossibles ou absurdes |
-| 2 | Tarification | Calculer un devis complet |
-| 3 | Annulation et réservation sûre | Enregistrer une réservation, gérer les annulations, empêcher les doubles réservations |
-| Bonus | Défense en profondeur | Déclencheur SQL, recherche de dates libres |
+| Niveau | Thème                          | Travail demandé                                                                       |
+| ------ | ------------------------------ | ------------------------------------------------------------------------------------- |
+| 1      | Disponibilité et validation    | Refuser les demandes impossibles ou absurdes                                          |
+| 2      | Tarification                   | Calculer un devis complet                                                             |
+| 3      | Annulation et réservation sûre | Enregistrer une réservation, gérer les annulations, empêcher les doubles réservations |
+| Bonus  | Défense en profondeur          | Déclencheur SQL, recherche de dates libres                                            |
 
 ## 1.1 Contenu du projet de départ
 
@@ -102,12 +102,12 @@ L'usage d'un assistant IA est **autorisé, à condition de le déclarer** dans v
 
 ## 2.1 Disponibilité et validité (niveau 1)
 
-| N° | Exigence |
-|---|---|
-| R1 | Les deux dates sont de **vraies dates** au format `AAAA-MM-JJ` (le 30 février n'existe pas). L'arrivée n'est pas dans le passé (arriver le jour même est permis). Le départ est **strictement après** l'arrivée. |
-| R2 | Deux séjours **se chevauchent** s'ils ont **au moins une nuit en commun**. Un départ le jour J et une arrivée le jour J ne se chevauchent pas. Seules les réservations `CONFIRMEE` comptent. Les périodes de fermeture bloquent comme des réservations (mêmes bornes). |
-| R3 | **Capacité** : `adultes + enfants/2` (arrondi à l'entier supérieur) ne dépasse pas la capacité du bungalow. Deux enfants (moins de 12 ans) occupent une place. |
-| R4 | Un séjour dure **30 nuits au plus**. Il faut **au moins un adulte**. |
+| N°  | Exigence                                                                                                                                                                                                                                                               |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R1  | Les deux dates sont de **vraies dates** au format `AAAA-MM-JJ` (le 30 février n'existe pas). L'arrivée n'est pas dans le passé (arriver le jour même est permis). Le départ est **strictement après** l'arrivée.                                                       |
+| R2  | Deux séjours **se chevauchent** s'ils ont **au moins une nuit en commun**. Un départ le jour J et une arrivée le jour J ne se chevauchent pas. Seules les réservations `CONFIRMEE` comptent. Les périodes de fermeture bloquent comme des réservations (mêmes bornes). |
+| R3  | **Capacité** : `adultes + enfants/2` (arrondi à l'entier supérieur) ne dépasse pas la capacité du bungalow. Deux enfants (moins de 12 ans) occupent une place.                                                                                                         |
+| R4  | Un séjour dure **30 nuits au plus**. Il faut **au moins un adulte**.                                                                                                                                                                                                   |
 
 ## 2.2 Tarification (niveau 2)
 
