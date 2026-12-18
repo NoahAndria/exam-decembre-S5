@@ -23,8 +23,29 @@ final class Reservation
         if (!$bungalow) {
             throw new InvalidArgumentException('Bungalow inconnu.');
         }
-        $duree = Dates::ecartJours($arrivee, $depart);
-        return $duree * $bungalow['prix_base'];
+        $total = 0;
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            $total += $this->appliquerTarification($bungalow['prix_base'], $nuit);
+        }
+        return $total;
+    }
+
+    private function appliquerTarification(int $prixBase, string $nuit): int
+    {
+        return $this->tarificationSaisonniere($prixBase, $nuit);
+    }
+
+    private function tarificationSaisonniere(int $prixBase, string $nuit): int
+    {
+        $moisJour = substr($nuit, 5);
+        $taux = 100;
+        if (($moisJour >= '07-15' && $moisJour <= '09-15') || $moisJour >= '12-15' || $moisJour <= '01-05') {
+            $taux = 150;
+        } elseif (($moisJour >= '05-01' && $moisJour <= '07-14') || ($moisJour >= '09-16' && $moisJour <= '11-30')) {
+            $taux = 120;
+        }
+        // Les montants restent des ariary entiers, arrondis à l'entier le plus proche.
+        return intdiv($prixBase * $taux + 50, 100);
     }
 
     // adultes + enfants / 2 <= capacite et nombre d'adulte >= 1
